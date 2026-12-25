@@ -5,13 +5,16 @@
 ![Left: the ten largest book categories. Middle: price against stars, no relation. Right: the most quoted authors.](images/scraped-data.png)
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260, "minNodeWidth": 50, "rankSpacing": 30, "nodeSpacing": 30, "diagramPadding": 10}}}%%
 flowchart LR
-    A[Home page<br/>50 categories] --> B[Follow the "next" links<br/>page by page]
-    B --> C[Beautiful Soup<br/>title, price, stars]
-    C --> D[pandas table]
-    D --> E{1,000 books,<br/>as the site says?}
-    E -->|yes| F[Analysis]
-    E -->|no| G[Stop with an error]
+    A["Home page<br/>50 categories"] --> B["Follow the links<br/>page by page"]
+    B --> C["Beautiful Soup<br/>title, price, stars"]
+    C --> D["pandas table"]
+    D --> E{"1,000 books,<br/>as the site says?"}
+    E -->|yes| F["Analysis"]
+    E -->|no| G["Stop with<br/>an error"]
+    F & G ~~~ pad["...................."]:::pad
+    classDef pad fill:none,stroke:none,color:transparent
 ```
 
 ## What it shows
